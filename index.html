@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>أ.وائل ربيع - الإدارة المالية</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;700&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <style>
+        :root {
+            --primary: #b08968;
+            --secondary: #7f5539;
+            --dark: #2b1d12;
+            --light: #fdfaf7;
+            --white: #ffffff;
+            --shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            margin: 0;
+            background: linear-gradient(135deg, #fdfaf7 0%, #ede0d4 100%);
+            color: var(--dark);
+            min-height: 100vh;
+        }
+
+        /* ناف بار انسيابي */
+        nav {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(10px);
+            padding: 15px 10%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        .logo { 
+            font-family: 'Dancing Script', cursive; 
+            font-size: 2rem; 
+            color: var(--primary);
+            text-decoration: none;
+        }
+
+        .social-icons a {
+            margin-right: 15px;
+            color: var(--primary);
+            font-size: 1.2rem;
+            transition: 0.3s;
+        }
+        .social-icons a:hover { color: var(--secondary); transform: scale(1.2); }
+
+        /* القسم الرئيسي */
+        .hero {
+            text-align: center;
+            padding: 60px 20px;
+        }
+
+        .hero h1 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 4rem;
+            margin: 0;
+            color: var(--secondary);
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .hero .prof-name {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin: 10px 0;
+            letter-spacing: 1px;
+        }
+
+        .hero p { color: #8a715e; font-size: 1.1rem; }
+
+        /* شبكة الأزرار */
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 20px;
+            max-width: 800px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        .menu-item {
+            background: var(--white);
+            padding: 25px 15px;
+            border-radius: 20px;
+            text-decoration: none;
+            color: var(--dark);
+            box-shadow: var(--shadow);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            border: 1px solid rgba(176, 137, 104, 0.1);
+            cursor: pointer;
+        }
+
+        .menu-item i {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+
+        .menu-item span { font-weight: 700; font-size: 1.1rem; }
+
+        .menu-item:hover {
+            transform: translateY(-10px);
+            background: var(--primary);
+            color: var(--white);
+        }
+        .menu-item:hover i { color: var(--white); }
+
+        /* نافذة الصورة (Modal) */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 2000;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: rgba(43, 29, 18, 0.9);
+            justify-content: center; align-items: center;
+            backdrop-filter: blur(5px);
+        }
+
+        .modal-content {
+            max-width: 90%;
+            max-height: 85%;
+            border-radius: 15px;
+            border: 5px solid var(--white);
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 20px; right: 30px;
+            color: var(--white);
+            font-size: 2rem;
+            cursor: pointer;
+        }
+
+        footer {
+            text-align: center;
+            padding: 40px;
+            font-size: 0.9rem;
+            color: #b08968;
+        }
+
+       @media (max-width: 768px) {
+
+    nav {
+        padding: 15px 5%;
+    }
+
+    .hero h1 {
+        font-size: 2.5rem;
+    }
+
+    .hero .prof-name {
+        font-size: 1.3rem;
+    }
+
+    .menu-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 15px;
+    }
+
+    .menu-item {
+        padding: 20px 10px;
+    }
+
+}
+    </style>
+</head>
+<body>
+
+    <nav>
+        <a href="#" class="logo">Jana</a>
+        <div class="social-icons">
+            <a href="https://wa.me/+201011900530" target="_blank"><i class="fab fa-whatsapp"></i></a>
+            <a href="#"><i class="fab fa-facebook-messenger"></i></a>
+        </div>
+    </nav>
+
+    <div class="hero">
+        <h1>Accounting</h1>
+        <div class="prof-name">أ. وائل ربيع</div>
+        <p><i class="fas fa-file-invoice-dollar"></i> منصة إدارة الحسابات واليومية</p>
+        <hr style="width: 50px; border: 2px solid var(--primary); border-radius: 5px;">
+    </div>
+
+    <div class="menu-grid">
+        <div class="menu-item" onclick="openModal()">
+            <i class="fas fa-calendar-check"></i>
+            <span>اليومية</span>
+        </div>
+
+        <a href="fatora.pdf" class="menu-item" target="_blank">
+            <i class="fas fa-file-pdf"></i>
+            <span>الفواتير</span>
+        </a>
+
+        <a href="customers.pdf" class="menu-item" target="_blank">
+            <i class="fas fa-users"></i>
+            <span>العملاء</span>
+        </a>
+
+        <a href="suppliers.pdf" class="menu-item" target="_blank">
+            <i class="fas fa-truck-loading"></i>
+            <span>الموردين</span>
+        </a>
+    </div>
+
+    <footer>
+        &copy; 2024 جميع الحقوق محفوظة - قسم الحسابات
+    </footer>
+
+    <div id="imageModal" class="modal">
+        <span class="close-btn" onclick="closeModal()">&times;</span>
+ <img class="modal-content" src="daily_report.jpg" id="img01">        <!--  حط الصوره في السورس هنا  -->
+    </div>
+
+    <script>
+        function openModal() {
+            document.getElementById("imageModal").style.display = "flex";
+        }
+        function closeModal() {
+            document.getElementById("imageModal").style.display = "none";
+        }
+        window.onclick = function(event) {
+            if (event.target.className == 'modal') closeModal();
+        }
+    </script>
+
+</body>
+</html>
